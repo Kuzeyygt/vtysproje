@@ -85,7 +85,6 @@ namespace aedbc
                     using (var cmd = new NpgsqlCommand(query, conn))
                     {
                         cmd.Parameters.AddWithValue("@p_gorev_adi", txtGorevAdi.Text.Trim());
-                        // Fonksiyon tarih parametresi DATE bekliyor; tipi açıkça DATE verelim
                         var tarihParam = cmd.Parameters.Add("@p_tarih", NpgsqlTypes.NpgsqlDbType.Date);
                         tarihParam.Value = dtpGorevTarihi.Value.Date;
                         cmd.Parameters.AddWithValue("@p_tur", txtGorevTuru.Text.Trim());
